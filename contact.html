@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Md Masum Islam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #0a101e;
+      --accent: #38bdf8;
+      --accent2: #0ea5e9;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(56,189,248,0.18);
+      --card: rgba(30,41,59,0.85);
+      --glow: 0 0 24px rgba(56,189,248,0.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* DOT GRID */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(56,189,248,0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* All content above the dot grid */
+    nav, main, footer, .wa-float { position: relative; z-index: 1; }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0; transition: all .3s;
+    }
+    #navbar.scrolled {
+      background: rgba(9,15,29,0.95);
+      backdrop-filter: blur(16px);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; font-size: 1.2rem; font-weight: 700; color: var(--text);
+    }
+    .logo-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); box-shadow: var(--glow);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(56,189,248,0); }
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-link {
+      text-decoration: none; color: var(--muted); font-size: .875rem;
+      font-weight: 500; padding: 8px 14px; border-radius: 8px; transition: color .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent) !important; color: var(--bg) !important;
+      font-weight: 700 !important; padding: 9px 22px !important; border-radius: 8px !important;
+    }
+    .nav-cta:hover { box-shadow: var(--glow); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all .3s; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* ===== BUTTONS ===== */
+    .btn-neon {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 30px; background: var(--accent); color: #0f172a;
+      font-weight: 700; font-size: .9rem; border-radius: 10px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all .25s; font-family: 'Poppins', sans-serif; letter-spacing: .2px;
+    }
+    .btn-neon:hover { box-shadow: var(--glow); transform: translateY(-2px); background: #60d4fc; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; background: transparent; color: var(--accent);
+      font-weight: 600; font-size: .9rem; border-radius: 10px;
+      text-decoration: none; border: 1.5px solid var(--accent); cursor: pointer;
+      transition: all .25s; font-family: 'Poppins', sans-serif;
+    }
+    .btn-outline:hover { background: var(--accent); color: #0f172a; box-shadow: var(--glow); transform: translateY(-2px); }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; transition: all .3s;
+    }
+    .card:hover { border-color: rgba(56,189,248,0.45); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.35); }
+
+    /* ===== LAYOUT ===== */
+    .section-pad { padding: 96px 24px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-size: .78rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .section-label::before { content: ''; width: 28px; height: 2px; background: var(--accent); border-radius: 2px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.15; font-weight: 800; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.2; font-weight: 700; }
+    h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+    .text-accent { color: var(--accent); }
+    .text-muted { color: var(--muted); }
+    .divider { width: 56px; height: 3px; background: linear-gradient(90deg, var(--accent), transparent); border-radius: 2px; margin: 14px 0 22px; }
+    .tag { display: inline-block; padding: 4px 12px; background: rgba(56,189,248,0.1); color: var(--accent); border-radius: 20px; font-size: .72rem; font-weight: 700; border: 1px solid rgba(56,189,248,0.2); letter-spacing: .5px; }
+    .stars { color: #f59e0b; letter-spacing: 2px; font-size: .9rem; }
+
+    /* ===== SKILL BAR ===== */
+    .skill-bar-wrap { margin-bottom: 14px; }
+    .skill-bar-label { display: flex; justify-content: space-between; font-size: .82rem; margin-bottom: 6px; color: var(--text); }
+    .skill-bar-track { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .skill-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+
+    /* ===== FOOTER ===== */
+    #footer { background: var(--bg3); border-top: 1px solid var(--border); padding: 72px 24px 0; }
+    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding-bottom: 56px; }
+    .footer-brand p { color: var(--muted); font-size: .85rem; line-height: 1.7; margin: 14px 0 22px; }
+    .social-row { display: flex; gap: 10px; }
+    .social-icon { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; transition: all .2s; }
+    .social-icon:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col h4 { font-size: .88rem; margin-bottom: 18px; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; color: var(--muted); font-size: .83rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1180px; margin: 0 auto; border-top: 1px solid var(--border); padding: 22px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p, .footer-bottom a { color: var(--muted); font-size: .78rem; text-decoration: none; }
+    .footer-bottom a:hover { color: var(--accent); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+
+    /* ===== WHATSAPP ===== */
+    .wa-float {
+      position: fixed; bottom: 26px; right: 26px; width: 54px; height: 54px;
+      background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: #fff; text-decoration: none; z-index: 999;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5); transition: all .3s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(9,15,29,0.98); flex-direction: column;
+        padding: 12px 16px; border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+  <style>
+    .page-hero{padding:150px 24px 64px;text-align:center;overflow:hidden;position:relative}
+    .page-hero .gb{position:absolute;width:500px;height:500px;background:var(--accent);border-radius:50%;filter:blur(90px);opacity:.1;top:-200px;left:50%;transform:translateX(-50%);z-index:0}
+    .cg{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+    .ic{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;transition:all .3s}
+    .ic:hover{border-color:rgba(56,189,248,0.4)}
+    .ic-ico{width:38px;height:38px;border-radius:9px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:10px}
+    .ic-l{font-size:.72rem;color:var(--muted);margin-bottom:3px}
+    .ic-v{font-size:.84rem;font-weight:600;word-break:break-all}
+    .fl{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:7px}
+    .fi,.fs,.ft{width:100%;padding:12px 15px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Poppins',sans-serif;font-size:.875rem;outline:none;transition:border-color .2s;margin-bottom:16px}
+    .fi:focus,.fs:focus,.ft:focus{border-color:var(--accent)}
+    .fs{appearance:none}
+    .ft{min-height:130px;resize:vertical}
+    .fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ok{display:none;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:18px;text-align:center;color:#4ade80;margin-top:14px;font-size:.88rem}
+    .faq-s h3{margin-bottom:18px}
+    .faq-i{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px 18px;margin-bottom:10px}
+    .faq-q{font-weight:600;font-size:.86rem;margin-bottom:5px}
+    .faq-a{color:var(--muted);font-size:.8rem;line-height:1.6}
+    @media(max-width:900px){.cg{grid-template-columns:1fr}.fr{grid-template-columns:1fr}}
+    @media(max-width:480px){.info-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-dot"></span>Masum Islam
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+<main>
+  <section class="page-hero">
+    <div class="gb"></div>
+    <div class="container" style="position:relative;z-index:1">
+      <div data-aos="fade-up">
+        <div class="section-label" style="justify-content:center">Get In Touch</div>
+        <h1>Let's Build Something <span class="text-accent">Great Together</span></h1>
+        <p class="text-muted" style="margin:14px auto 0;max-width:500px">Book a free 30-minute strategy call and let's map out your growth plan.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section-pad">
+    <div class="container">
+      <div class="cg">
+        <div data-aos="fade-right">
+          <div class="info-grid">
+            <div class="ic"><div class="ic-ico"><i data-lucide="mail" style="width:17px;height:17px"></i></div><div class="ic-l">Email</div><div class="ic-v">info.masumislambd@gmail.com</div></div>
+            <div class="ic"><a href="https://wa.me/8801706741477" target="_blank" style="text-decoration:none;color:inherit"><div class="ic-ico" style="background:rgba(37,211,102,0.1);border-color:rgba(37,211,102,0.2);color:#25D366"><i data-lucide="message-circle" style="width:17px;height:17px"></i></div><div class="ic-l">WhatsApp</div><div class="ic-v">+880 1706 741477</div></a></div>
+            <div class="ic"><div class="ic-ico"><i data-lucide="map-pin" style="width:17px;height:17px"></i></div><div class="ic-l">Location</div><div class="ic-v">Bangladesh (Remote)</div></div>
+            <div class="ic"><div class="ic-ico"><i data-lucide="clock" style="width:17px;height:17px"></i></div><div class="ic-l">Availability</div><div class="ic-v" style="color:var(--accent)">Open to Projects</div></div>
+          </div>
+          <a href="https://wa.me/8801706741477" target="_blank" class="btn-neon" style="width:100%;justify-content:center;background:#25D366;margin-bottom:28px"><i data-lucide="message-circle" style="width:17px;height:17px"></i> Chat on WhatsApp</a>
+          <div class="faq-s">
+            <h3>Quick FAQ</h3>
+            <div class="faq-i"><div class="faq-q">How quickly do you respond?</div><div class="faq-a">Within 2–4 hours during business hours (GMT+6).</div></div>
+            <div class="faq-i"><div class="faq-q">Do you work with international clients?</div><div class="faq-a">Yes! I work remotely with clients across USA, Canada, Australia, and UK.</div></div>
+            <div class="faq-i"><div class="faq-q">What's the minimum engagement?</div><div class="faq-a">Most projects start at $299/month with a 3-month minimum commitment.</div></div>
+          </div>
+        </div>
+        <div data-aos="fade-left" data-aos-delay="100">
+          <div class="card" style="padding:36px">
+            <h2 style="margin-bottom:6px">Send a <span class="text-accent">Message</span></h2>
+            <p class="text-muted" style="font-size:.86rem;margin-bottom:28px">I'll get back to you within 24 hours.</p>
+            <div class="fr">
+              <div><label class="fl">Your Name *</label><input type="text" class="fi" placeholder="John Smith" id="fn"></div>
+              <div><label class="fl">Email Address *</label><input type="email" class="fi" placeholder="john@company.com" id="fe"></div>
+            </div>
+            <label class="fl">Company / Website</label><input type="text" class="fi" placeholder="company.com">
+            <label class="fl">Service Interested In *</label>
+            <select class="fs"><option value="">Select a service...</option><option>Meta Ads Management</option><option>Google Ads Management</option><option>SEO Strategy</option><option>AI Chatbot Development</option><option>Workflow Automation</option><option>Social Media Marketing</option><option>Full Digital Growth Package</option></select>
+            <label class="fl">Monthly Budget</label>
+            <select class="fs"><option value="">Select budget range...</option><option>$299–$500/month</option><option>$500–$1,000/month</option><option>$1,000–$3,000/month</option><option>$3,000+/month</option></select>
+            <label class="fl">Message *</label>
+            <textarea class="ft" placeholder="Tell me about your business, goals, and challenges..."></textarea>
+            <button class="btn-neon" style="width:100%;justify-content:center" onclick="submitForm()">Send Message <i data-lucide="send" style="width:16px;height:16px"></i></button>
+            <div class="ok" id="ok"><i data-lucide="check-circle" style="width:20px;height:20px;display:inline-block;margin-right:6px;vertical-align:middle"></i><strong>Message sent!</strong> I'll reply within 24 hours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:4px"><span class="logo-dot"></span>Masum Islam</a>
+          <p>Digital Marketing & AI Automation Expert helping businesses scale globally through data-driven strategies and intelligent automation.</p>
+          <div class="social-row">
+            <a href="#" class="social-icon"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="facebook" style="width:16px;height:16px"></i></a>
+            <a href="https://wa.me/8801706741477" class="social-icon"><i data-lucide="message-circle" style="width:16px;height:16px"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Meta Ads</a></li>
+            <li><a href="services.html">Google Ads</a></li>
+            <li><a href="services.html">SEO Strategy</a></li>
+            <li><a href="services.html">AI Chatbots</a></li>
+            <li><a href="services.html">Workflow Automation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>info.masumislambd@gmail.com</li>
+            <li>+880 1706 741477</li>
+            <li>Bangladesh (Remote Worldwide)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Md Masum Islam. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </div>
+    </footer>
+    <a href="https://wa.me/8801706741477" class="wa-float" target="_blank">
+      <i data-lucide="message-circle" style="width:22px;height:22px"></i>
+    </a>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    lucide.createIcons();
+    AOS.init({ duration: 650, once: true, offset: 60 });
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-link').forEach(l => {
+      if (l.getAttribute('href') === currentPage) l.classList.add('active');
+    });
+  </script>
+<script>
+function submitForm(){
+  const n=document.getElementById('fn').value, e=document.getElementById('fe').value;
+  if(!n||!e){alert('Please fill in your name and email.');return;}
+  const ok=document.getElementById('ok');
+  ok.style.display='block'; lucide.createIcons();
+  setTimeout(()=>ok.style.display='none',5000);
+}
+</script>
+</body></html>
